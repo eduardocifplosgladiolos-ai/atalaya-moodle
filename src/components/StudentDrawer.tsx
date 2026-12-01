@@ -41,7 +41,7 @@ export function StudentDrawer({ student, onClose }: StudentDrawerProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-40 flex justify-end bg-slate-950/75 backdrop-blur-sm" onClick={onClose}>
+    <div className="print-overlay fixed inset-0 z-40 flex justify-end bg-slate-950/75 backdrop-blur-sm" onClick={onClose}>
       <aside
         className="print-only-panel h-full w-full max-w-2xl overflow-y-auto border-l border-slate-800 bg-slate-900 p-6 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
@@ -180,7 +180,7 @@ export function StudentDrawer({ student, onClose }: StudentDrawerProps) {
                         <div
                           key={hIdx}
                           title={`${DIAS_SEMANA[dIdx]} ${hIdx}:00h — ${val} eventos`}
-                          className="h-3.5 rounded-[2px] bg-slate-800/80"
+                          className={`h-3.5 rounded-[2px] ${val === 0 ? 'heatmap-empty bg-slate-800/80' : 'heatmap-active'}`}
                           style={
                             intensity > 0
                               ? { backgroundColor: `rgba(16, 185, 129, ${intensity})` }

@@ -63,6 +63,10 @@
 }
 
 @media print {
+  @page {
+    margin: 14mm;
+  }
+  html,
   body {
     background: #ffffff !important;
     color: #0f172a !important;
@@ -70,13 +74,56 @@
   .no-print {
     display: none !important;
   }
+  .print-overlay {
+    position: static !important;
+    display: block !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+  }
   .print-only-panel {
     position: static !important;
     width: 100% !important;
     max-width: none !important;
+    height: auto !important;
+    overflow: visible !important;
     background: #ffffff !important;
     color: #0f172a !important;
     border: none !important;
     box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .print-only-panel [class*="bg-slate-"] {
+    background-color: #ffffff !important;
+    border-color: #cbd5e1 !important;
+  }
+  .print-only-panel .heatmap-empty {
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+  .print-only-panel .heatmap-active {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .print-only-panel [class*="text-slate-50"],
+  .print-only-panel [class*="text-slate-100"],
+  .print-only-panel [class*="text-slate-200"],
+  .print-only-panel [class*="text-slate-300"] {
+    color: #0f172a !important;
+  }
+  .print-only-panel [class*="text-slate-400"],
+  .print-only-panel [class*="text-slate-500"] {
+    color: #475569 !important;
+  }
+  .print-only-panel [class*="text-rose-"] {
+    color: #be123c !important;
+  }
+  .print-only-panel [class*="text-emerald-"] {
+    color: #047857 !important;
+  }
+  .print-only-panel [class*="text-amber-"] {
+    color: #b45309 !important;
+  }
+  .print-only-panel [class*="text-sky-"] {
+    color: #0369a1 !important;
   }
 }
